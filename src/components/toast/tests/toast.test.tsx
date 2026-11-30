@@ -142,13 +142,12 @@ describe('Toast', () => {
   })
 
   test('close automatically when timeout', async () => {
-    jest.useFakeTimers()
     const { getByText } = render(
       <button
         onClick={() => {
           Toast.show({
             content: 'toast',
-            duration: 5000,
+            duration: 500,
           })
         }}
       >
@@ -156,13 +155,8 @@ describe('Toast', () => {
       </button>
     )
     fireEvent.click(getByText('btn'))
-    await waitForContentShow('toast')
-    const mask = document.querySelectorAll('.adm-mask')[0]
-    act(() => {
-      jest.runAllTimers()
-    })
-    jest.useRealTimers()
-    await waitForElementToBeRemoved(mask)
+    const content = await screen.findByText('toast')
+    await waitForElementToBeRemoved(content)
   })
 
   test('manual clear', async () => {
