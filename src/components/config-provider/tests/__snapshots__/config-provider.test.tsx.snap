@@ -70288,7 +70288,7 @@ exports[`ConfigProvider should display the text as ko-KR 1`] = `
       <div
         class="adm-calendar-picker-view-title"
       >
-        Date selection
+        날짜 선택
       </div>
     </div>
     <div
@@ -70671,7 +70671,7 @@ exports[`ConfigProvider should display the text as ko-KR 1`] = `
             <div
               class="adm-calendar-picker-view-cell-top"
             >
-              today
+              오늘
             </div>
             <div
               class="adm-calendar-picker-view-cell-date"
