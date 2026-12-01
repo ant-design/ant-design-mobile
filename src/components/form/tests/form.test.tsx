@@ -574,3 +574,75 @@ describe('Form', () => {
     })
   })
 })
+
+describe('Form scroll', () => {
+  const scrollIntoView = jest.fn()
+  const originalScrollIntoView = Element.prototype.scrollIntoView
+
+  beforeEach(() => {
+    Element.prototype.scrollIntoView = scrollIntoView as any
+  })
+
+  afterEach(() => {
+    scrollIntoView.mockReset()
+  })
+
+  afterAll(() => {
+    Element.prototype.scrollIntoView = originalScrollIntoView
+  })
+
+  it('scrollToField scrolls to the field element', () => {
+    let formRef: any
+    const Demo = () => {
+      const [form] = Form.useForm()
+      formRef = form
+      return (
+        <Form form={form}>
+          <Form.Item name='address' label='address'>
+            <Input placeholder='address' />
+          </Form.Item>
+        </Form>
+      )
+    }
+
+    render(<Demo />)
+
+    formRef.scrollToField(['address'])
+
+    expect(scrollIntoView).toHaveBeenCalledTimes(1)
+    expect(scrollIntoView.mock.instances[0]).toBe(
+      document.getElementById('address')
+    )
+  })
+
+  it('scrollToFirstError scrolls to the first invalid field on submit', async () => {
+    const onFinishFailed = jest.fn()
+
+    const { getByText } = render(
+      <Form
+        scrollToFirstError
+        onFinishFailed={onFinishFailed}
+        footer={
+          <Button block type='submit' color='primary' size='large'>
+            submit
+          </Button>
+        }
+      >
+        <Form.Item name='name' label='name' rules={[{ required: true }]}>
+          <Input placeholder='please input name' />
+        </Form.Item>
+      </Form>
+    )
+
+    fireEvent.click(getByText('submit'))
+
+    await waitFor(() => {
+      expect(onFinishFailed).toHaveBeenCalled()
+    })
+
+    expect(scrollIntoView).toHaveBeenCalledTimes(1)
+    expect(scrollIntoView.mock.instances[0]).toBe(
+      document.getElementById('name')
+    )
+  })
+})

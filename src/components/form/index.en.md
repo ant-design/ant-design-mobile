@@ -49,6 +49,7 @@ You can use `validateOnly` of `validateFields` to validate the form without show
 | onValuesChange | Trigger when value updated | `(changedValues, allValues) => void` | - |
 | preserve | Keep field value even when field removed | `boolean` | `true` |
 | requiredMarkStyle | The style of required or optional mark | `'asterisk' \| 'text-required' \| 'text-optional \| 'none'` | `'asterisk'` |
+| scrollToFirstError | Scroll to the first field with a validation error when submitting fails | `boolean` | `false` |
 | validateMessages | Validation prompt template, description see below | `ValidateMessages` | - |
 | validateTrigger | Config field validate trigger | `string \| string[]` | `'onChange'` |
 
@@ -63,6 +64,7 @@ You can use `validateOnly` of `validateFields` to validate the form without show
 | isFieldTouched | Check if a field has been operated | `(name: NamePath) => boolean` |
 | isFieldsTouched | Check if fields have been operated. Check if all fields is touched when `allTouched` is `true` | `(nameList?: NamePath[], allTouched?: boolean) => boolean` |
 | resetFields | Reset fields to `initialValues` `initialValues` | `(fields?: FieldData[]) => void` |
+| scrollToField | Scroll to the field by the field name | `(name: NamePath) => void` |
 | setFields | Set fields status | `(fields: FieldData[]) => void` |
 | setFieldValue | Set the value by the field name | `(name: NamePath, value: any) => void` |
 | setFieldsValue | Set fields value(Will directly pass to form store. If you do not want to modify passed object, please clone first) | `(values) => void` |

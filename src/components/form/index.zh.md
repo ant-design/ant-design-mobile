@@ -49,6 +49,7 @@
 | onValuesChange | 字段值更新时触发 | `(changedValues, allValues) => void` | - |
 | preserve | 当字段被删除时保留字段值 | `boolean` | `true` |
 | requiredMarkStyle | 必填选填的标记样式 | `'asterisk' \| 'text-required' \| 'text-optional' \|'none'` | `'asterisk'` |
+| scrollToFirstError | 提交表单验证失败时，滚动到第一个校验失败的字段 | `boolean` | `false` |
 | validateMessages | 验证提示模板，说明见下 | `ValidateMessages` | - |
 | validateTrigger | 统一设置字段触发验证的时机 | `string \| string[]` | `'onChange'` |
 
@@ -63,6 +64,7 @@
 | isFieldTouched | 检查对应字段是否被用户操作过 | `(name: NamePath) => boolean` |
 | isFieldsTouched | 检查一组字段是否被用户操作过，`allTouched` 为 `true` 时检查是否所有字段都被操作过 | `(nameList?: NamePath[], allTouched?: boolean) => boolean` |
 | resetFields | 重置一组字段到 `initialValues` | `(fields?: FieldData[]) => void` |
+| scrollToField | 滚动到指定字段 | `(name: NamePath) => void` |
 | setFields | 设置一组字段状态 | `(fields: FieldData[]) => void` |
 | setFieldValue | 设置对应字段名的值 | `(name: NamePath, value: any) => void` |
 | setFieldsValue | 设置表单的值（该值将直接传入 form store 中。如果你不希望传入对象被修改，请克隆后传入） | `(values) => void` |
