@@ -48,7 +48,7 @@ export const Slider: FC<SliderProps> = p => {
   const { min, max, disabled, marks, ticks, step, icon } = props
 
   function sortValue(val: [number, number]): [number, number] {
-    return val.sort((a, b) => a - b)
+    return [...val].sort((a, b) => a - b) as [number, number]
   }
   function convertValue(value: SliderValue): [number, number] {
     return (props.range ? value : [props.min, value]) as any
@@ -76,7 +76,7 @@ export const Slider: FC<SliderProps> = p => {
   }
 
   function onAfterChange(value: [number, number]) {
-    props.onAfterChange?.(reverseValue(value))
+    props.onAfterChange?.(reverseValue(sortValue(value)))
   }
 
   let propsValue: SliderValue | undefined = props.value

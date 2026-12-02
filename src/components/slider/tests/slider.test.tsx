@@ -212,6 +212,26 @@ describe('Slider', () => {
     expect(onAfterChange).toBeCalledWith(100)
   })
 
+  test('does not mutate range value array or throw on frozen array', () => {
+    const value: [number, number] = [80, 20]
+    render(<Slider range value={value} />)
+    expect(value).toEqual([80, 20])
+    expect($$(`.${classPrefix}-fill`)[0]).toHaveStyle('left: 20%; width: 60%')
+
+    const frozen = Object.freeze([80, 20]) as [number, number]
+    expect(() => render(<Slider range value={frozen} />)).not.toThrow()
+  })
+
+  test('onAfterChange receives sorted range when dragging thumb past the other', () => {
+    const onAfterChange = jest.fn()
+    render(
+      <Slider range defaultValue={[20, 80]} onAfterChange={onAfterChange} />
+    )
+    const thumb1 = screen.getAllByRole('slider')[0]
+    drag(thumb1, 90)
+    expect(onAfterChange).toHaveBeenLastCalledWith([80, 100])
+  })
+
   describe('step is a decimal', () => {
     beforeAll(() => {
       Object.defineProperty(HTMLElement.prototype, 'offsetWidth', {
