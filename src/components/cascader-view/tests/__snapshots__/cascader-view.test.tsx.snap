@@ -26,7 +26,7 @@ exports[`CascaderView basic usage 1`] = `
         >
           <div
             class="adm-tabs-tab-line"
-            style="width: 0px; transform: none;"
+            style="width: 0px; left: 0px;"
           />
           <div
             class="adm-tabs-tab-wrapper"
@@ -293,7 +293,7 @@ exports[`CascaderView basic usage 2`] = `
         >
           <div
             class="adm-tabs-tab-line"
-            style="width: 0px; transform: none;"
+            style="width: 0px; left: 0px;"
           />
           <div
             class="adm-tabs-tab-wrapper"
@@ -695,7 +695,7 @@ exports[`CascaderView basic usage 3`] = `
         >
           <div
             class="adm-tabs-tab-line"
-            style="width: 0px; transform: none;"
+            style="width: 0px; left: 0px;"
           />
           <div
             class="adm-tabs-tab-wrapper"
@@ -1135,7 +1135,7 @@ exports[`CascaderView controlled mode 1`] = `
         >
           <div
             class="adm-tabs-tab-line"
-            style="width: 0px; transform: none;"
+            style="width: 0px; left: 0px;"
           />
           <div
             class="adm-tabs-tab-wrapper"
@@ -1575,7 +1575,7 @@ exports[`CascaderView same value in options 1`] = `
         >
           <div
             class="adm-tabs-tab-line"
-            style="width: 0px; transform: none;"
+            style="width: 0px; left: 0px;"
           />
           <div
             class="adm-tabs-tab-wrapper"
@@ -1802,7 +1802,7 @@ exports[`CascaderView same value in options 2`] = `
         >
           <div
             class="adm-tabs-tab-line"
-            style="width: 0px; transform: none;"
+            style="width: 0px; left: 0px;"
           />
           <div
             class="adm-tabs-tab-wrapper"
@@ -2144,7 +2144,7 @@ exports[`CascaderView same value in options 3`] = `
         >
           <div
             class="adm-tabs-tab-line"
-            style="width: 0px; transform: none;"
+            style="width: 0px; left: 0px;"
           />
           <div
             class="adm-tabs-tab-wrapper"
@@ -2524,7 +2524,7 @@ exports[`CascaderView test fieldNames 1`] = `
         >
           <div
             class="adm-tabs-tab-line"
-            style="width: 0px; transform: none;"
+            style="width: 0px; left: 0px;"
           />
           <div
             class="adm-tabs-tab-wrapper"
@@ -2791,7 +2791,7 @@ exports[`CascaderView test fieldNames 2`] = `
         >
           <div
             class="adm-tabs-tab-line"
-            style="width: 0px; transform: none;"
+            style="width: 0px; left: 0px;"
           />
           <div
             class="adm-tabs-tab-wrapper"
@@ -3193,7 +3193,7 @@ exports[`CascaderView test fieldNames 3`] = `
         >
           <div
             class="adm-tabs-tab-line"
-            style="width: 0px; transform: none;"
+            style="width: 0px; left: 0px;"
           />
           <div
             class="adm-tabs-tab-wrapper"

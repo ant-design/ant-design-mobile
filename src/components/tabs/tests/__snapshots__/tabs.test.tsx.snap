@@ -23,7 +23,7 @@ exports[`Tabs \`activeLineMode\` prop 1`] = `
       >
         <div
           class="adm-tabs-tab-line"
-          style="width: 0px; transform: none;"
+          style="width: 0px; left: 0px;"
         />
         <div
           class="adm-tabs-tab-wrapper adm-tabs-tab-wrapper-stretch"
@@ -96,7 +96,7 @@ exports[`Tabs \`activeLineMode\` prop 2`] = `
       >
         <div
           class="adm-tabs-tab-line"
-          style="transform: none;"
+          style="left: 0px;"
         />
         <div
           class="adm-tabs-tab-wrapper adm-tabs-tab-wrapper-stretch"
@@ -169,7 +169,7 @@ exports[`Tabs RTL render component should be rendered correctly in RTL direction
       >
         <div
           class="adm-tabs-tab-line"
-          style="width: 0px; transform: none;"
+          style="width: 0px; right: 0px;"
         />
         <div
           class="adm-tabs-tab-wrapper adm-tabs-tab-wrapper-stretch"

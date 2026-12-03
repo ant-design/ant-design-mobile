@@ -326,7 +326,9 @@ export const Tabs: FC<TabsProps> = p => {
                 props.activeLineMode === 'fixed'
                   ? 'var(--fixed-active-line-width, 30px)'
                   : width,
-              x,
+              // Transforms can leave stale scrollable overflow after resizing in WebKit.
+              left: isRTL ? undefined : x,
+              right: isRTL ? x.to(value => -value) : undefined,
             }}
           />
           {panes.map(pane =>
