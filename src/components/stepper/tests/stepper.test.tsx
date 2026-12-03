@@ -254,4 +254,31 @@ describe('stepper', () => {
     expect(onChange).toHaveBeenCalledWith('0.000000000000003')
     expect(container.querySelector('input')!.value).toEqual('0.000000000000003')
   })
+
+  test('stringMode min and max button disabled state uses numeric comparison', () => {
+    const onChange = jest.fn()
+    render(
+      <Stepper
+        stringMode
+        min='2'
+        max='10'
+        defaultValue='9'
+        onChange={onChange}
+      />
+    )
+
+    const minusButton = screen.getByRole('button', { name: '减少' })
+    const plusButton = screen.getByRole('button', { name: '增加' })
+
+    expect(minusButton).not.toBeDisabled()
+    expect(plusButton).not.toBeDisabled()
+
+    fireEvent.click(plusButton)
+    expect(onChange).toHaveBeenLastCalledWith('10')
+    expect(plusButton).toBeDisabled()
+    expect(minusButton).not.toBeDisabled()
+
+    fireEvent.click(minusButton)
+    expect(onChange).toHaveBeenLastCalledWith('9')
+  })
 })
