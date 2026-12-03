@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { fireEvent, render, testA11y } from 'testing'
+import { fireEvent, render, testA11y, waitFor } from 'testing'
 import Tabs, { TabsProps } from '..'
 
 const classPrefix = `adm-tabs`
@@ -123,8 +123,72 @@ describe('Tabs', () => {
         </Tabs.Tab>
       </Tabs>
     )
+    const line = container.querySelector<HTMLDivElement>(
+      `.${classPrefix}-tab-line`
+    ) as HTMLDivElement
+    expect(line.style.right).toBe('0px')
+    expect(line.style.left).toBe('')
+    expect(line.style.transform).toBe('')
     expect(container).toMatchSnapshot()
   })
+
+  test('indicator switches positioning sides when direction changes', () => {
+    const { container, rerender } = render(<Basic direction='rtl' />)
+    const line = container.querySelector<HTMLDivElement>(
+      `.${classPrefix}-tab-line`
+    ) as HTMLDivElement
+
+    rerender(<Basic direction='ltr' />)
+    expect(line.style.left).toBe('0px')
+    expect(line.style.right).toBe('')
+
+    rerender(<Basic direction='rtl' />)
+    expect(line.style.right).toBe('0px')
+    expect(line.style.left).toBe('')
+    expect(line.style.transform).toBe('')
+  })
+
+  test.each([
+    ['auto', '20px'],
+    ['full', '10px'],
+    ['fixed', '45px'],
+  ] as const)(
+    'RTL %s indicator excludes container borders',
+    async (mode, right) => {
+      const { container, getAllByRole, rerender } = render(
+        <Basic direction='rtl' activeKey={null} activeLineMode={mode} />
+      )
+      const list = container.querySelector<HTMLDivElement>(
+        `.${classPrefix}-tab-list`
+      ) as HTMLDivElement
+      const line = container.querySelector<HTMLDivElement>(
+        `.${classPrefix}-tab-line`
+      ) as HTMLDivElement
+      const tab = getAllByRole('tab')[0]
+
+      // JSDOM has no layout: a 300px padding box with two 5px borders.
+      Object.defineProperties(list, {
+        clientWidth: { value: 300 },
+        offsetWidth: { value: 310 },
+        scrollWidth: { value: 300 },
+      })
+      Object.defineProperties(tab, {
+        offsetLeft: { value: 200 },
+        offsetWidth: { value: 80 },
+      })
+      Object.defineProperties(tab.parentElement as HTMLDivElement, {
+        offsetLeft: { value: 190 },
+        offsetWidth: { value: 100 },
+      })
+      Object.defineProperty(line, 'offsetWidth', { value: 30 })
+
+      rerender(
+        <Basic direction='rtl' activeKey='fruits' activeLineMode={mode} />
+      )
+      await waitFor(() => expect(line.style.right).toBe(right))
+      expect(line.style.left).toBe('')
+    }
+  )
 
   test('tabs should be focusable and keyboard-navigable', async () => {
     const { getByText } = render(<Basic />)

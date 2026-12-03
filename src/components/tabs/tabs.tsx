@@ -2,7 +2,7 @@ import { animated, useSpring } from '@react-spring/web'
 import { useIsomorphicLayoutEffect, useThrottleFn } from 'ahooks'
 import classNames from 'classnames'
 import type { FC, ReactElement, ReactNode } from 'react'
-import React, { isValidElement, useEffect, useRef } from 'react'
+import React, { isValidElement, useEffect, useMemo, useRef } from 'react'
 import { bound } from '../../utils/bound'
 import { NativeProps, withNativeProps } from '../../utils/native-props'
 import { ShouldRender } from '../../utils/should-render'
@@ -99,6 +99,7 @@ export const Tabs: FC<TabsProps> = p => {
     width: 0,
     config: { tension: 300, clamp: true },
   }))
+  const right = useMemo(() => x.to(value => -value), [x])
 
   const [{ scrollLeft }, scrollApi] = useSpring(() => ({
     scrollLeft: 0,
@@ -132,7 +133,7 @@ export const Tabs: FC<TabsProps> = p => {
     const activeTabWrapperLeft = activeTabWrapper.offsetLeft
     const activeTabWrapperWidth = activeTabWrapper.offsetWidth
 
-    const containerWidth = container.offsetWidth
+    const containerWidth = container.clientWidth
     const containerScrollWidth = container.scrollWidth
     const containerScrollLeft = container.scrollLeft
 
@@ -326,7 +327,9 @@ export const Tabs: FC<TabsProps> = p => {
                 props.activeLineMode === 'fixed'
                   ? 'var(--fixed-active-line-width, 30px)'
                   : width,
-              x,
+              // Transforms can leave stale scrollable overflow after resizing in WebKit (#7088).
+              left: isRTL ? undefined : x,
+              right: isRTL ? right : undefined,
             }}
           />
           {panes.map(pane =>
