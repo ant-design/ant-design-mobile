@@ -10,6 +10,7 @@ const koKR = mergeLocale(base, {
     cancel: '취소',
     loading: '로딩 중',
     close: '닫기',
+    back: '뒤로',
   },
   Calendar: {
     title: '날짜 선택',
