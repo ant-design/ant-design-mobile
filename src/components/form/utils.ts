@@ -27,16 +27,33 @@ export function isSafeSetRefComponent(component: any): boolean {
   return !isSimpleFunctionComponent(component.type)
 }
 
-export function getFieldId(name: NamePath): string {
-  return toArray(name).join('_')
+/**
+ * The id `Form.Item` assigns to its child: `${formName}_${fieldPath}` when the
+ * form has a name, `${fieldPath}` otherwise.
+ */
+export function getFieldId(name: NamePath, formName?: string): string {
+  const fieldPath = toArray(name).join('_')
+  return formName ? `${formName}_${fieldPath}` : fieldPath
 }
 
-export function scrollToField(name: NamePath): void {
-  const fieldId = getFieldId(name)
-  const fieldElement =
-    document.getElementById(fieldId) ??
-    Array.from(document.querySelectorAll<HTMLElement>('[id]')).find(element =>
-      element.id.endsWith(`_${fieldId}`)
-    )
+const formNames = new WeakMap<object, string>()
+
+export function registerFormName(form: object, name?: string): void {
+  if (name) {
+    formNames.set(form, name)
+  } else {
+    formNames.delete(form)
+  }
+}
+
+/**
+ * Scrolls to the element `Form.Item` rendered for `name`. The id lookup is exact
+ * and scoped to the form the instance belongs to, so neither `address` inside a
+ * form that also has `billing_address` nor a field of another form can be
+ * picked by mistake.
+ */
+export function scrollToField(name: NamePath, form?: object): void {
+  const formName = form ? formNames.get(form) : undefined
+  const fieldElement = document.getElementById(getFieldId(name, formName))
   fieldElement?.scrollIntoView({ block: 'nearest' })
 }

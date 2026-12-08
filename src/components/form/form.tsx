@@ -16,7 +16,7 @@ import merge from 'deepmerge'
 import { FormArray } from './form-array'
 import { traverseReactNode } from '../../utils/traverse-react-node'
 import { useForm } from './use-form'
-import { scrollToField } from './utils'
+import { registerFormName, scrollToField } from './utils'
 import type { NamePath, ValidateErrorEntity } from 'rc-field-form/es/interface'
 
 const classPrefix = 'adm-form'
@@ -81,7 +81,16 @@ export const Form = forwardRef<FormInstance, FormProps>((p, ref) => {
   } = props
 
   const [internalForm] = useForm()
-  const form = (formProps.form ?? internalForm) as FormInstance & RCFormInstance
+  const form = useMemo<FormInstance & RCFormInstance>(() => {
+    // `form` may be a raw rc-field-form instance, which has no scrollToField:
+    // wrap it so the ref and the rendered form both implement FormInstance.
+    const instance = (formProps.form ?? internalForm) as RCFormInstance
+    registerFormName(instance, formProps.name)
+    return {
+      ...instance,
+      scrollToField: (name: NamePath) => scrollToField(name, instance),
+    } as FormInstance & RCFormInstance
+  }, [formProps.form, formProps.name, internalForm])
 
   useImperativeHandle(ref, () => form)
 
@@ -138,7 +147,7 @@ export const Form = forwardRef<FormInstance, FormProps>((p, ref) => {
         if (scrollToFirstError) {
           const firstErrorName = errorInfo.errorFields?.[0]?.name
           if (firstErrorName) {
-            scrollToField(firstErrorName)
+            form.scrollToField(firstErrorName)
           }
         }
         formProps.onFinishFailed?.(errorInfo)
