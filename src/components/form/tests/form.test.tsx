@@ -1,6 +1,8 @@
 import React from 'react'
+import { useForm as useRcForm } from 'rc-field-form'
 import { fireEvent, render, screen, waitFor } from 'testing'
 import Form from '..'
+import type { FormInstance } from '..'
 import Button from '../../button'
 import Checkbox from '../../checkbox'
 import ConfigProvider from '../../config-provider'
@@ -572,5 +574,236 @@ describe('Form', () => {
 
       expect(screen.getByText('bamboo')).toBeVisible()
     })
+  })
+})
+
+describe('Form scroll', () => {
+  const scrollIntoView = jest.fn()
+  const originalScrollIntoView = Element.prototype.scrollIntoView
+
+  beforeEach(() => {
+    Element.prototype.scrollIntoView = scrollIntoView as any
+  })
+
+  afterEach(() => {
+    scrollIntoView.mockReset()
+  })
+
+  afterAll(() => {
+    Element.prototype.scrollIntoView = originalScrollIntoView
+  })
+
+  it('scrollToField scrolls to the field element', () => {
+    let formRef: any
+    const Demo = () => {
+      const [form] = Form.useForm()
+      formRef = form
+      return (
+        <Form form={form}>
+          <Form.Item name='address' label='address'>
+            <Input placeholder='address' />
+          </Form.Item>
+        </Form>
+      )
+    }
+
+    render(<Demo />)
+
+    formRef.scrollToField(['address'])
+
+    expect(scrollIntoView).toHaveBeenCalledTimes(1)
+    expect(scrollIntoView.mock.instances[0]).toBe(
+      document.getElementById('address')
+    )
+  })
+
+  it('scrollToFirstError scrolls to the first invalid field on submit', async () => {
+    const onFinishFailed = jest.fn()
+
+    const { getByText } = render(
+      <Form
+        scrollToFirstError
+        onFinishFailed={onFinishFailed}
+        footer={
+          <Button block type='submit' color='primary' size='large'>
+            submit
+          </Button>
+        }
+      >
+        <Form.Item name='name' label='name' rules={[{ required: true }]}>
+          <Input placeholder='please input name' />
+        </Form.Item>
+      </Form>
+    )
+
+    fireEvent.click(getByText('submit'))
+
+    await waitFor(() => {
+      expect(onFinishFailed).toHaveBeenCalled()
+    })
+
+    expect(scrollIntoView).toHaveBeenCalledTimes(1)
+    expect(scrollIntoView.mock.instances[0]).toBe(
+      document.getElementById('name')
+    )
+  })
+
+  it('Form.useForm keeps its generic parameter', () => {
+    let value: string | undefined
+
+    const Demo = () => {
+      const [form] = Form.useForm<{ address: string }>()
+      value = form.getFieldValue('address')
+      return <Form form={form} />
+    }
+
+    render(<Demo />)
+
+    expect(value).toBeUndefined()
+  })
+
+  it('Form.useForm accepts an existing instance and keeps its values', () => {
+    let formRef: any
+
+    const Demo = ({ existing }: { existing: any }) => {
+      const [form] = Form.useForm(existing)
+      formRef = form
+      return (
+        <Form form={form}>
+          <Form.Item name='address' label='address'>
+            <Input placeholder='address' />
+          </Form.Item>
+        </Form>
+      )
+    }
+
+    const Outer = () => {
+      const [existing] = useRcForm<{ address: string }>()
+      const seeded = React.useRef(false)
+      if (!seeded.current) {
+        seeded.current = true
+        existing.setFieldsValue({ address: 'kept' })
+      }
+      return <Demo existing={existing} />
+    }
+
+    render(<Outer />)
+
+    expect(
+      (screen.getByPlaceholderText('address') as HTMLInputElement).value
+    ).toBe('kept')
+    expect(formRef.getFieldValue('address')).toBe('kept')
+  })
+
+  it('exposes scrollToField when the form prop is a raw rc instance', () => {
+    let formRef: FormInstance | null = null
+
+    const Demo = () => {
+      const [rcForm] = useRcForm<{ address: string }>()
+      return (
+        <Form
+          ref={instance => {
+            formRef = instance
+          }}
+          form={rcForm}
+        >
+          <Form.Item name='address' label='address'>
+            <Input placeholder='address' />
+          </Form.Item>
+        </Form>
+      )
+    }
+
+    render(<Demo />)
+
+    if (!formRef) throw new Error('the form ref was not set')
+    expect(() => (formRef as FormInstance).scrollToField('address')).not.toThrow()
+    expect(scrollIntoView).toHaveBeenCalledTimes(1)
+    expect(scrollIntoView.mock.instances[0]).toBe(
+      document.getElementById('address')
+    )
+  })
+
+  it('scrollToField targets the field of the form it belongs to', () => {
+    let formRef: any
+
+    const Demo = () => {
+      const [form] = Form.useForm()
+      formRef = form
+      return (
+        <Form form={form} name='checkout'>
+          <Form.Item name={['billing', 'address']} label='billing address'>
+            <Input placeholder='billing' />
+          </Form.Item>
+          <Form.Item name='address' label='address'>
+            <Input placeholder='address' />
+          </Form.Item>
+        </Form>
+      )
+    }
+
+    render(<Demo />)
+
+    formRef.scrollToField('address')
+
+    expect(scrollIntoView).toHaveBeenCalledTimes(1)
+    expect(scrollIntoView.mock.instances[0]).toBe(
+      document.getElementById('checkout_address')
+    )
+  })
+
+  it('does not pick a field of another form with the same name', () => {
+    let formRef: any
+
+    const Demo = () => {
+      const [form] = Form.useForm()
+      formRef = form
+      return (
+        <>
+          <input id='address' readOnly />
+          <Form form={form} name='checkout'>
+            <Form.Item name='address' label='address'>
+              <Input placeholder='address-input' />
+            </Form.Item>
+          </Form>
+        </>
+      )
+    }
+
+    render(<Demo />)
+
+    formRef.scrollToField('address')
+
+    expect(scrollIntoView.mock.instances[0]).toBe(
+      document.getElementById('checkout_address')
+    )
+  })
+
+  it('scrollToFirstError uses the form-scoped lookup too', async () => {
+    const { getByText } = render(
+      <Form
+        scrollToFirstError
+        name='checkout'
+        footer={
+          <Button block type='submit' color='primary' size='large'>
+            submit
+          </Button>
+        }
+      >
+        <Form.Item name='name' label='name' rules={[{ required: true }]}>
+          <Input placeholder='please input name' />
+        </Form.Item>
+      </Form>
+    )
+
+    fireEvent.click(getByText('submit'))
+
+    await waitFor(() => {
+      expect(scrollIntoView).toHaveBeenCalledTimes(1)
+    })
+
+    expect(scrollIntoView.mock.instances[0]).toBe(
+      document.getElementById('checkout_name')
+    )
   })
 })

@@ -1,5 +1,5 @@
-import React, { forwardRef, useMemo } from 'react'
-import type { ReactNode, ForwardedRef } from 'react'
+import React, { forwardRef, useImperativeHandle, useMemo } from 'react'
+import type { ReactNode } from 'react'
 import classNames from 'classnames'
 import { NativeProps } from '../../utils/native-props'
 import List, { ListProps } from '../list'
@@ -15,6 +15,9 @@ import { useConfig } from '../config-provider'
 import merge from 'deepmerge'
 import { FormArray } from './form-array'
 import { traverseReactNode } from '../../utils/traverse-react-node'
+import { useForm } from './use-form'
+import { registerFormName, scrollToField } from './utils'
+import type { NamePath, ValidateErrorEntity } from 'rc-field-form/es/interface'
 
 const classPrefix = 'adm-form'
 
@@ -32,7 +35,9 @@ export type FormInstance = Pick<
   | 'setFieldsValue'
   | 'submit'
   | 'validateFields'
->
+> & {
+  scrollToField: (name: NamePath) => void
+}
 
 export type FormProps = Pick<
   RcFormProps,
@@ -54,6 +59,7 @@ export type FormProps = Pick<
   Partial<FormContextType> & {
     footer?: ReactNode
     mode?: ListProps['mode']
+    scrollToFirstError?: boolean
   }
 
 const defaultProps = defaultFormContext
@@ -70,8 +76,23 @@ export const Form = forwardRef<FormInstance, FormProps>((p, ref) => {
     mode,
     disabled,
     requiredMarkStyle,
+    scrollToFirstError,
     ...formProps
   } = props
+
+  const [internalForm] = useForm()
+  const form = useMemo<FormInstance & RCFormInstance>(() => {
+    // `form` may be a raw rc-field-form instance, which has no scrollToField:
+    // wrap it so the ref and the rendered form both implement FormInstance.
+    const instance = (formProps.form ?? internalForm) as RCFormInstance
+    registerFormName(instance, formProps.name)
+    return {
+      ...instance,
+      scrollToField: (name: NamePath) => scrollToField(name, instance),
+    } as FormInstance & RCFormInstance
+  }, [formProps.form, formProps.name, internalForm])
+
+  useImperativeHandle(ref, () => form)
 
   const { locale } = useConfig()
 
@@ -120,8 +141,17 @@ export const Form = forwardRef<FormInstance, FormProps>((p, ref) => {
     <RcForm
       className={classNames(classPrefix, className)}
       style={style}
-      ref={ref as ForwardedRef<RCFormInstance>}
       {...formProps}
+      form={form}
+      onFinishFailed={(errorInfo: ValidateErrorEntity) => {
+        if (scrollToFirstError) {
+          const firstErrorName = errorInfo.errorFields?.[0]?.name
+          if (firstErrorName) {
+            form.scrollToField(firstErrorName)
+          }
+        }
+        formProps.onFinishFailed?.(errorInfo)
+      }}
       validateMessages={validateMessages}
     >
       <FormContext.Provider
