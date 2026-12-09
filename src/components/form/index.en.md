@@ -118,7 +118,7 @@ const validateMessages = {
 | rules | Rules for field validation. | `Rule[]` | - |
 | shouldUpdate | Custom field update logic. See below | `boolean \| (prevValue, curValue) => boolean` | `false` |
 | trigger | When to collect the value of children node. | `string` | `onChange` |
-| validateFirst | Whether stop validate on first rule of error for this field. Will parallel validate when parallel cofigured | `boolean \| 'parallel'` | `false` |
+| validateFirst | Whether stop validate on first rule of error for this field. Will parallel validate when parallel configured | `boolean \| 'parallel'` | `false` |
 | validateTrigger | When to validate the value of children node | `string \| string[]` | `onChange` |
 | valuePropName | Props of children node, for example, the prop of Switch is 'checked'. This prop is an encapsulation of `getValueProps`, which will be invalid after customizing `getValueProps` | `string` | `value` |
 

@@ -17,7 +17,7 @@ Used in lists or modules in presentational interfaces when options require furth
 | Name | Description | Type | Default |
 | --- | --- | --- | --- |
 | activeKey | The `key` of the currently active `tab` panel | `string \| null` | - |
-| defaultActiveKey | The initialized `key` of the selected panel, if the `activeKey` is not set | `string \| null` | the `key` of the 1st pannel |
+| defaultActiveKey | The initialized `key` of the selected panel, if the `activeKey` is not set | `string \| null` | the `key` of the 1st panel |
 | onChange | Callback when switching panel | `(key: string) => void` | - |
 
 ## JumboTabs.Tab
