@@ -26,7 +26,7 @@ The current content needs to be divided into groups of the same hierarchical str
 | --- | --- | --- | --- |
 | activeKey | The `key` of the currently active `tab` panel | `string \| null` | - |
 | activeLineMode | Activate `tab` underline mode | `'auto' \| 'full' \| 'fixed'` | `'auto'` |
-| defaultActiveKey | The initialized `key` of the selected panel, if the `activeKey` is not set | `string \| null` | the `key` of the 1st pannel |
+| defaultActiveKey | The initialized `key` of the selected panel, if the `activeKey` is not set | `string \| null` | the `key` of the 1st panel |
 | onChange | Callback when switching panel | `(key: string) => void` | - |
 | stretch | Whether stretch the tab header | `boolean` | `true` |
 | direction | Document layout direction | `'ltr' \| 'rtl'` | `'ltr'` |

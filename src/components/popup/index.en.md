@@ -58,7 +58,7 @@ CenterPopup does not support the `position` property, and the default value of `
 
 ### Props
 
-The props are the same with Popup expect for `positon`.
+The props are the same with Popup except for `position`.
 
 ### CSS Variables
 

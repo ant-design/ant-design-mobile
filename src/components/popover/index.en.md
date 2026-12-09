@@ -57,7 +57,7 @@ In order to maintain compatibility, we still support the use of the old version 
 | ------- | -------------------------------- | ------------ |
 | hide    | Hide the Popover                 | `() => void` |
 | show    | Show the Popover                 | `() => void` |
-| visible | Whether the Popover is diplaying | `boolean`    |
+| visible | Whether the Popover is displaying | `boolean`    |
 
 ## Popover.Menu
 
