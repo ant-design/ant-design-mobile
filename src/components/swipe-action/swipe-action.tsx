@@ -6,6 +6,7 @@ import React, {
   RefObject,
   useEffect,
   useImperativeHandle,
+  useMemo,
   useRef,
 } from 'react'
 import { NativeProps, withNativeProps } from '../../utils/native-props'
@@ -87,6 +88,11 @@ export const SwipeAction = forwardRef<SwipeActionRef, SwipeActionProps>(
         config: { tension: 200, friction: 30 },
       }),
       []
+    )
+
+    const contentPointerEvents = useMemo(
+      () => x.to(v => (v !== 0 && x.goal !== 0 ? 'none' : 'auto')),
+      [x]
     )
 
     const draggingRef = useRef(false)
@@ -259,9 +265,7 @@ export const SwipeAction = forwardRef<SwipeActionRef, SwipeActionProps>(
           >
             <animated.div
               style={{
-                pointerEvents: x.to(v =>
-                  v !== 0 && x.goal !== 0 ? 'none' : 'auto'
-                ),
+                pointerEvents: contentPointerEvents,
               }}
             >
               {props.children}
