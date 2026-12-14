@@ -72,7 +72,14 @@ export const Slider: FC<SliderProps> = p => {
   }
 
   function getDecimalLen(n: number) {
-    return (`${n}`.split('.')[1] || '').length
+    const str = `${n}`
+    const eIdx = str.indexOf('e-')
+    if (eIdx !== -1) {
+      const exp = parseInt(str.slice(eIdx + 2), 10)
+      const mantissaDecimals = (str.slice(0, eIdx).split('.')[1] || '').length
+      return exp + mantissaDecimals
+    }
+    return (str.split('.')[1] || '').length
   }
 
   function onAfterChange(value: [number, number]) {
