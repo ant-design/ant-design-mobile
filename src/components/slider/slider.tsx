@@ -72,7 +72,14 @@ export const Slider: FC<SliderProps> = p => {
   }
 
   function getDecimalLen(n: number) {
-    return (`${n}`.split('.')[1] || '').length
+    const str = `${n}`
+    const eIdx = str.indexOf('e-')
+    if (eIdx !== -1) {
+      const exp = parseInt(str.slice(eIdx + 2), 10)
+      const mantissaDecimals = (str.slice(0, eIdx).split('.')[1] || '').length
+      return exp + mantissaDecimals
+    }
+    return (str.split('.')[1] || '').length
   }
 
   function onAfterChange(value: [number, number]) {
@@ -139,7 +146,13 @@ export const Slider: FC<SliderProps> = p => {
       // 使用 MiniDecimal 避免精度问题
       const cell = Math.round((newPosition - min) / step)
       const nextVal = getMiniDecimal(cell).multi(step)
-      value = getMiniDecimal(min).add(nextVal.toString()).toNumber()
+      let nextDecimal = getMiniDecimal(min).add(nextVal.toString())
+      // When max is not on the step grid, rounding to the nearest step can
+      // land one step past it, so take the last step inside the range
+      if (nextDecimal.toNumber() > max) {
+        nextDecimal = nextDecimal.add(-step)
+      }
+      value = nextDecimal.toNumber()
     }
     return value
   }
