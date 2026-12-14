@@ -212,6 +212,22 @@ describe('Slider', () => {
     expect(onAfterChange).toBeCalledWith(100)
   })
 
+  test('does not go past max when max is not on the step grid', () => {
+    const onAfterChange = jest.fn()
+    render(<Slider min={0} max={10} step={4} onAfterChange={onAfterChange} />)
+    drag(screen.getByRole('slider'), 100)
+    expect(onAfterChange).toHaveBeenLastCalledWith(8)
+    expect($$(`.${classPrefix}-fill`)[0]).toHaveStyle('width: 80%')
+  })
+
+  test('track click at max stays inside the range', () => {
+    const onChange = jest.fn()
+    render(<Slider min={0} max={100} step={40} onChange={onChange} />)
+    const track = $$(`.${classPrefix}-track`)[0]
+    fireEvent.click(track, { clientX: 100 })
+    expect(onChange).toHaveBeenLastCalledWith(80)
+  })
+
   describe('step is a decimal', () => {
     beforeAll(() => {
       Object.defineProperty(HTMLElement.prototype, 'offsetWidth', {
