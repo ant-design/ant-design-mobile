@@ -12,6 +12,12 @@ const trTR = mergeLocale(base, {
     close: 'Kapat',
   },
   Calendar: {
+    title: 'Tarih seçimi',
+    confirm: 'Onayla',
+    start: 'Başlangıç',
+    end: 'Bitiş',
+    startAndEnd: 'Başlangıç/Bitiş',
+    today: 'Bugün',
     markItems: ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'],
     yearAndMonth: '${year}/${month}',
   },
@@ -130,7 +136,7 @@ const trTR = mergeLocale(base, {
   },
   Stepper: {
     decrease: 'azalt',
-    increase: 'yükselt',
+    increase: 'artır',
   },
   Switch: {
     name: 'Değiştir',
