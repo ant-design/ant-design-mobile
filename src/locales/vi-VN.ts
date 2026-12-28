@@ -6,7 +6,7 @@ const typeTemplate = '${label} không phải là một ${type} hợp lệ'
 const viVN = mergeLocale(base, {
   'locale': 'vi-VN',
   'common': {
-    'confirm': 'Chắc chắn',
+    'confirm': 'Xác nhận',
     'cancel': 'Hủy',
     'loading': 'Đang tải',
     'close': 'Đóng',
@@ -18,7 +18,7 @@ const viVN = mergeLocale(base, {
     'end': 'Kết thúc',
     'startAndEnd': 'Bắt đầu/Kết thúc',
     'today': 'Hôm nay',
-    'markItems': ['Một', 'Hai', 'Ba', 'Bốn', 'Năm', 'Sáu', 'Ngày'],
+    'markItems': ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'],
     'yearAndMonth': 'Tháng ${month} năm ${year}',
   },
   'Cascader': { 'placeholder': 'Vui lòng lựa chọn' },
@@ -27,12 +27,15 @@ const viVN = mergeLocale(base, {
   'ErrorBlock': {
     'default': {
       'title': 'Trang đang gặp một số vấn đề nhỏ',
-      'description': 'Đợi chút rồi thử',
+      'description': 'Vui lòng đợi một lát rồi thử lại',
     },
-    'busy': { 'title': 'Ùn tắc phía trước', 'description': 'Thử quét mới' },
+    'busy': {
+      'title': 'Hệ thống đang bận',
+      'description': 'Hãy thử tải lại trang',
+    },
     'disconnected': {
       'title': 'Mạng đang bận',
-      'description': 'Chạm khẽ để chỉnh sửa',
+      'description': 'Hãy thử tải lại trang',
     },
     'empty': {
       'title': 'Không tìm thấy thứ bạn cần',
@@ -48,8 +51,8 @@ const viVN = mergeLocale(base, {
       'enum': '${label} phải là một trong [${enum}]',
       'whitespace': '${label} không được là ký tự trống',
       'date': {
-        'format': '${label}Định dạng ngày tháng không còn hiệu lực',
-        'parse': '${label} Không thể chuyển đổi thành ngày',
+        'format': '${label} sai định dạng ngày tháng',
+        'parse': '${label} không thể chuyển đổi thành ngày',
         'invalid': '${label} là một ngày không hợp lệ',
       },
       'types': {
@@ -71,27 +74,27 @@ const viVN = mergeLocale(base, {
         'len': '${label} phải là ${len} ký tự',
         'min': '${label} tối thiểu ${min} ký tự',
         'max': '${label} tối đa ${max} ký tự',
-        'range': '${label} phải ở giữa chữ ${min} - ${max}',
+        'range': '${label} phải có từ ${min} đến ${max} ký tự',
       },
       'number': {
         'len': '${label} phải bằng ${len}',
-        'min': '${label} giá trị tối thiểu là ${min}',
-        'max': '${label} giá trị tối đa là ${max}',
-        'range': '${label} phải ở giữa ${min} - ${max}',
+        'min': 'Giá trị tối thiểu của ${label} là ${min}',
+        'max': 'Giá trị tối đa của ${label} là ${max}',
+        'range': '${label} phải nằm trong khoảng ${min} - ${max}',
       },
       'array': {
-        'len': 'Phải là ${len} chiếc ${label}',
-        'min': 'Tối thiểu ${min} chiếc ${label}',
-        'max': 'Tối đa ${max} chiếc ${label}',
-        'range': '${label} số lượng phải ở giữa ${min} - ${max}',
+        'len': 'Phải có đúng ${len} ${label}',
+        'min': 'Tối thiểu ${min} ${label}',
+        'max': 'Tối đa ${max} ${label}',
+        'range': 'Số lượng ${label} phải từ ${min} đến ${max}',
       },
       'pattern': { 'mismatch': '${label} không khớp với mẫu ${pattern}' },
     },
   },
   'ImageUploader': { 'uploading': 'Đang tải lên...', 'upload': 'Tải lên' },
   'InfiniteScroll': {
-    'noMore': 'Hết rồi bạn ơi',
-    'failedToLoad': 'Tải xuống thất bại',
+    'noMore': 'Không còn nội dung',
+    'failedToLoad': 'Tải thất bại',
     'retry': 'Tải lại',
   },
   'Input': { 'clear': 'Xóa' },
@@ -107,10 +110,10 @@ const viVN = mergeLocale(base, {
     'complete': 'Làm mới thành công',
   },
   'SearchBar': { 'name': 'Khung tìm kiếm' },
-  'Slider': { 'name': 'Thanh nhập liệu trượt' },
+  'Slider': { 'name': 'Thanh trượt' },
   'Stepper': { 'decrease': 'Giảm', 'increase': 'Tăng' },
   'Switch': { 'name': 'Bật tắt' },
-  'Selector': { 'name': 'Chọn nhóm' },
+  'Selector': { 'name': 'Bộ chọn' },
 })
 
 export default viVN
